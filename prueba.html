@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Simple</title>
+  <style>
+    body { display: flex; align-items: center; justify-content: center; height:100vh; background: #f0f0f0; margin: 0; }
+    .calc { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    #display { width: 160px; height: 40px; font-size: 1.5em; text-align: right; margin-bottom: 10px; padding: 5px; }
+    .btn { width: 40px; height: 40px; margin: 2px; font-size: 1.2em; }
+    .row { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input type="text" id="display" disabled>
+    <div class="row">
+      <button class="btn" onclick="press('7')">7</button>
+      <button class="btn" onclick="press('8')">8</button>
+      <button class="btn" onclick="press('9')">9</button>
+      <button class="btn" onclick="press('/')">÷</button>
+    </div>
+    <div class="row">
+      <button class="btn" onclick="press('4')">4</button>
+      <button class="btn" onclick="press('5')">5</button>
+      <button class="btn" onclick="press('6')">6</button>
+      <button class="btn" onclick="press('*')">×</button>
+    </div>
+    <div class="row">
+      <button class="btn" onclick="press('1')">1</button>
+      <button class="btn" onclick="press('2')">2</button>
+      <button class="btn" onclick="press('3')">3</button>
+      <button class="btn" onclick="press('-')">−</button>
+    </div>
+    <div class="row">
+      <button class="btn" onclick="press('0')">0</button>
+      <button class="btn" onclick="press('.')">.</button>
+      <button class="btn" onclick="equal()">=</button>
+      <button class="btn" onclick="press('+')">+</button>
+    </div>
+    <div class="row">
+      <button class="btn" style="width: 100%" onclick="clearDisplay()">C</button>
+    </div>
+  </div>
+
+  <script>
+    const disp = document.getElementById('display');
+    function press(key) {
+      disp.value += key;
+    }
+    function equal() {
+      try {
+        disp.value = eval(disp.value) ?? '';
+      } catch {
+        disp.value = 'Error';
+      }
+    }
+    function clearDisplay() {
+      disp.value = '';
+    }
+  </script>
+</body>
+</html>
